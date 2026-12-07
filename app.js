@@ -1,4 +1,4 @@
-﻿const groups = [
+const groups = [
  ['NAGE WAZA','Techniques debout','Koshi-waza','Techniques de hanche',[
  ['haraï-goshi','qTo8HlAAkOo'],['kubi-nage','SU7Id6uVJ44','La playlist ne comporte pas de vidéo intitulée kubi-nage. Cette vidéo présente koshi-guruma, une technique apparentée ; vérifiez la forme demandée avec votre professeur.'],['koshi-guruma','SU7Id6uVJ44'],['o-goshi','yhu1mfy2vJ4'],['tsurikomi-goshi','McfzA0yRVt4'],['uchi-mata','iUpSu5J-bgw'],['uki-goshi','bPKwtB4lyOQ']]],
  ['NAGE WAZA','Techniques debout','Te-waza','Techniques de main',[
@@ -33,7 +33,7 @@ function render(){
    {const wrap=document.createElement('div');wrap.className='kata-table-wrap';const table=document.createElement('table');table.className='kata-table uv2-table';table.innerHTML='<thead><tr><th scope="col">Famille</th><th scope="col">Technique JP</th><th scope="col">Technique FR</th><th scope="col">YouTube</th></tr></thead>';tableBody=document.createElement('tbody');table.append(tableBody);wrap.append(table);catalogue.append(wrap)}
   }
   {
-   for(const [index,[name,id,note]] of shown.entries()){count++;const row=document.createElement('tr');const familyCell=document.createElement('th');familyCell.scope='rowgroup';familyCell.rowSpan=shown.length;familyCell.textContent=family;const jp=document.createElement('td');jp.textContent=name;const fr=document.createElement('td');fr.textContent=translations[name];const video=document.createElement('td');const link=document.createElement('a');link.href=`https://www.youtube.com/watch?v=${id}&list=PLtz539PTepc16H2iu5F3Q3D7_He1EYlIQ`;link.target='_blank';link.rel='noopener';link.textContent='🥋 YouTube';video.append(link);if(note){const p=document.createElement('p');p.className='video-note';p.textContent=note;video.append(p)}if(index===0)row.append(familyCell);row.append(jp,fr,video);tableBody.append(row)}
+   for(const [index,[name,id,note]] of shown.entries()){count++;const row=document.createElement('tr');const familyCell=document.createElement('th');familyCell.scope='rowgroup';familyCell.rowSpan=shown.length;familyCell.append(document.createTextNode(family),document.createElement('br'));const familyTranslation=document.createElement('span');familyTranslation.className='family-translation';familyTranslation.textContent=meaning;familyCell.append(familyTranslation);const jp=document.createElement('td');jp.textContent=name;const fr=document.createElement('td');fr.textContent=translations[name];const video=document.createElement('td');const link=document.createElement('a');link.href=`https://www.youtube.com/watch?v=${id}&list=PLtz539PTepc16H2iu5F3Q3D7_He1EYlIQ`;link.target='_blank';link.rel='noopener';link.textContent='🥋 YouTube';video.append(link);if(note){const p=document.createElement('p');p.className='video-note';p.textContent=note;video.append(p)}if(index===0)row.append(familyCell);row.append(jp,fr,video);tableBody.append(row)}
 
   }
  }
